@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="SSC Batch 2027 memories of Chuadanga Collectorate School and College. Our memories, forever.">
+<title>CCSC SSC-27 Album</title>
+<link rel="icon" type="image/png" href="favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#faf9f6;
+--rose:#c98991;
+--sage:#a8b5a0;
+--lavender:#d9d2e9;
+--dark:#343434;
+--muted:#85817d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
+header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee9e3}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700}
+.header-tag{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.hero{text-align:center;padding:85px 20px 75px;position:relative;overflow:hidden}
+.hero-circle{width:105px;height:105px;border-radius:50%;background:var(--rose);color:white;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:36px;margin:0 auto 25px;box-shadow:0 10px 35px #c9899130}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,66px);font-weight:600;margin-bottom:15px}
+.hero p{color:var(--muted);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.hero-school{margin-top:23px;font-size:14px;color:#777}
+.gallery-section{padding:10px 5% 80px;max-width:1500px;margin:auto}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:36px;font-weight:600}
+.section-heading p{font-size:13px;color:var(--muted);margin-top:9px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filter-btn{border:1px solid #e8e2dc;background:transparent;padding:10px 23px;border-radius:30px;font-family:inherit;font-size:12px;color:#777;cursor:pointer;transition:.25s}
+.filter-btn.active,.filter-btn:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.gallery{columns:4;column-gap:17px}
+.gallery-item{break-inside:avoid;margin-bottom:17px;position:relative;border-radius:10px;overflow:hidden;background:#eee9e3;display:block}
+.gallery-item.hidden{display:none}
+.gallery-item img{width:100%;height:auto;display:block;cursor:pointer;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.025)}
+.download-btn{position:absolute;right:10px;top:10px;background:#ffffffed;color:#343434;text-decoration:none;padding:9px 12px;border-radius:30px;font-size:11px;opacity:0;transition:.25s;z-index:2}
+.gallery-item:hover .download-btn{opacity:1}
+.video-wrap{position:relative}
+.video-wrap video{width:100%;height:auto;display:block;background:#222}
+.video-label{padding:12px 14px;font-size:12px;color:#555;background:#fff}
+.lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.lightbox.show{display:flex}
+.lightbox img{max-width:95%;max-height:88vh;object-fit:contain;border-radius:5px}
+.close-lightbox{position:absolute;top:20px;right:25px;color:white;font-size:34px;background:none;border:0;cursor:pointer}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #eee9e3;color:var(--muted);font-size:12px}
+footer strong{color:var(--dark);font-weight:600}
+@media(max-width:1000px){.gallery{columns:3}}
+@media(max-width:650px){
+header{padding:20px 5%}
+.logo{font-size:18px}
+.header-tag{font-size:9px;letter-spacing:1px}
+.hero{padding:65px 15px 55px}
+.hero-circle{width:85px;height:85px;font-size:30px}
+.hero-school{font-size:12px}
+.gallery-section{padding:10px 4% 60px}
+.gallery{columns:2;column-gap:10px}
+.gallery-item{margin-bottom:10px;border-radius:7px}
+.download-btn{opacity:1;right:6px;top:6px;padding:7px 9px;font-size:10px}
+.section-heading h2{font-size:30px}
+.filter-btn{padding:9px 17px}
+}
+@media(max-width:350px){.gallery{columns:1}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CCSC SSC-27 Album</div>
+<div class="header-tag">BATCH OF 2027</div>
+</header>
+
+<section class="hero">
+<div class="hero-circle">27</div>
+<h1>Our Memories, Forever.</h1>
+<p>SSC BATCH 2027</p>
+<div class="hero-school">Chuadanga Collectorate School and College</div>
+</section>
+
+<main class="gallery-section">
+<div class="section-heading">
+<h2>The Gallery</h2>
+<p>Little moments, endless memories.</p>
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="photo">Photos</button>
+<button class="filter-btn" data-filter="video">Videos</button>
+</div>
+
+<div class="gallery" id="gallery"></div>
+</main>
+
+<div class="lightbox" id="lightbox">
+<button class="close-lightbox" id="closeLightbox" aria-label="Close">&times;</button>
+<img id="lightboxImage" src="" alt="Gallery photo">
+</div>
+
+<footer>
+<p>Made with memories and friendship.</p>
+<p style="margin-top:9px">Designed &amp; Developed by <strong>Hozaifa (CCSC SSC B-27)</strong></p>
+</footer>
+
+<script>
+const gallery=document.getElementById('gallery');
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+
+for(let i=1;i<=57;i++){
+const item=document.createElement('div');
+item.className='gallery-item';
+item.dataset.type='photo';
+
+const img=document.createElement('img');
+img.src=`images/${i}.jpg`;
+img.alt=`SSC Batch 2027 Memory ${i}`;
+img.loading='lazy';
+img.addEventListener('click',()=>{
+lightboxImage.src=img.src;
+lightbox.classList.add('show');
+});
+
+const download=document.createElement('a');
+download.className='download-btn';
+download.href=`images/${i}.jpg`;
+download.download=`CCSC-Memory-${i}.jpg`;
+download.textContent='↓ Download';
+download.addEventListener('click',e=>e.stopPropagation());
+
+item.appendChild(img);
+item.appendChild(download);
+gallery.appendChild(item);
+}
+
+for(let i=1;i<=2;i++){
+const item=document.createElement('div');
+item.className='gallery-item';
+item.dataset.type='video';
+
+const wrap=document.createElement('div');
+wrap.className='video-wrap';
+
+const video=document.createElement('video');
+video.src=`videos/${i}.mp4`;
+video.controls=true;
+video.preload='metadata';
+video.playsInline=true;
+
+const label=document.createElement('div');
+label.className='video-label';
+label.textContent=`Batch Memory Video ${i}`;
+
+wrap.appendChild(video);
+item.appendChild(wrap);
+item.appendChild(label);
+gallery.appendChild(item);
+}
+
+document.querySelectorAll('.filter-btn').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+
+document.querySelectorAll('.gallery-item').forEach(item=>{
+item.classList.toggle('hidden',filter!=='all'&&item.dataset.type!==filter);
+});
+});
+});
+
+function closeLightbox(){
+lightbox.classList.remove('show');
+lightboxImage.src='';
+}
+
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{
+if(e.target===lightbox)closeLightbox();
+});
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeLightbox();
+});
+</script>
+</body>
+</html>
